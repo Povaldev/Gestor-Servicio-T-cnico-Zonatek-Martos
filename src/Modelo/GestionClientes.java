@@ -17,6 +17,8 @@ public class GestionClientes {
         this.clientes = new Cliente[cantClientesMaximos];
     }
 
+    // Gestion CSV ----------------------------------------------------------
+
     public void leerArchivoCSVCliente(String rutaArchivo){
         try{
             lector = new BufferedReader(new FileReader(rutaArchivo));
@@ -48,19 +50,12 @@ public class GestionClientes {
         this.cantClientes = cantClientes;
     }
 
-    // CRUD de clientes -----------------------------------------------------
+    // CRUD de cliente -----------------------------------------------------
 
     public void registraCliente(Cliente cliente){
         clientes[cantClientes++] = cliente;
     }
 
-    public void modificaCliente(int posicion, String nombre, String NIF, String telefono, String email, String tipo){
-        clientes[posicion].setNombre(nombre);
-        clientes[posicion].setNIF(NIF);
-        clientes[posicion].setTelefono(telefono);
-        clientes[posicion].setEmail(email);
-        clientes[posicion].setTipo(tipo);
-    }
 
     public void bajaACliente(int posicion){
         clientes[posicion].setActivo(false);
@@ -73,13 +68,6 @@ public class GestionClientes {
     public void muestraClientes(){
 
     }
-
-//    public int devuelvePOSporID(int id){
-//        for (int i = 0; i < cantClientes; i++) {
-//            if (clientes[i].getID() == id) return i;
-//        }
-//        return -1;
-//    }
 
     public int devuelvePOSPorNIF(String nif){
         for (int i = 0; i < cantClientes; i++) {

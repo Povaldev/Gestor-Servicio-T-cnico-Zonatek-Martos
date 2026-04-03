@@ -1,8 +1,8 @@
 package Modelo;
 
 public class GestionEquipos {
-    Equipo[] equipos;
-    int cantEquipos;
+    public Equipo[] equipos;
+    private int cantEquipos;
 
     public GestionEquipos(int cantEquiposMaximos){
         this.equipos = new Equipo[cantEquiposMaximos];
@@ -17,8 +17,26 @@ public class GestionEquipos {
         this.cantEquipos = cantEquipos;
     }
 
+
+    // CRUD de Equipo -------------------------------------------------
     public void registraEquipos(Equipo equipo){
         equipos[cantEquipos++] = equipo;
+    }
+
+    public void bajaAEquipo(int posicion){
+        equipos[posicion].setActivo(false);
+    }
+
+    public void altaAEquipo(int posicion){
+        equipos[posicion].setActivo(true);
+    }
+
+
+    public int devuelvePosPorNumSerie(String numSerie){
+        for (int i = 0; i < getCantEquipos(); i++) {
+            if (equipos[i].getNumSerie().equals(numSerie)) return i;
+        }
+        return -1;
     }
 
 

@@ -1,5 +1,7 @@
 package Modelo;
 
+import Controlador.Controlador;
+
 public class Cliente {
     private int ID;
     private String nombre, NIF, telefono, email, tipo;
@@ -11,7 +13,7 @@ public class Cliente {
         this.telefono = telefono;
         this.email = email;
         this.tipo = tipo;
-        this.ID = generaIDs();
+        this.ID = Controlador.generaIDs();
         this.activo = true;
     }
 
@@ -71,7 +73,9 @@ public class Cliente {
         this.activo = activo;
     }
 
-    private static int generaIDs(){
-        return (int) (Math.random() * 89999 + 10000);
+
+    @Override
+    public String toString() {
+        return super.toString();
     }
 }
