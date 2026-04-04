@@ -32,17 +32,16 @@ public class Controlador {
     public void menuCliente(){
         vista.muestraMensaje(vista.menuCliente());
         switch (s.nextInt()){
-            case 1 -> registraCliente();
+            case 1 -> daAltaCliente();
             case 2 -> modificaCliente();
             case 3 -> daBajaCliente();
-            case 4 -> daAltaCliente();
-            case 5 -> listarClientes();
-            case 6 -> menuGeneral();
+            case 4 -> listarClientes();
+            case 5 -> menuGeneral();
             default -> vista.muestraMensaje("Por favor, introduce la opción correspondiente\n");
         }
     }
 
-    public void registraCliente(){
+    public void daAltaCliente(){
         int posicion;
         String nif, telefono, email, tipo;
         vista.muestraMensaje("**** Registro del Cliente ****\n");
@@ -122,19 +121,19 @@ public class Controlador {
         menuGeneral();
     }
 
-    private void daAltaCliente(){
-        vista.muestraMensaje("Introduce nif del cliente que desea dar de alta: ");
-        String nif = s.next();
-        int posicion = gestionClientes.devuelvePOSPorNIF(nif);
-        if (posicion != -1){
-            if (gestionClientes.clientes[posicion].isActivo()){
-                vista.muestraMensaje("No se puede dar de alta a un cliente activo\n");
-                vista.muestraMensaje("Cliente dado de alta con éxito\n");
-            }
-            else gestionClientes.altaACliente(posicion);
-        } else vista.muestraMensaje("El cliente introducido no existe\n");
-        menuGeneral();
-    }
+//    private void daAltaCliente(){
+//        vista.muestraMensaje("Introduce nif del cliente que desea dar de alta: ");
+//        String nif = s.next();
+//        int posicion = gestionClientes.devuelvePOSPorNIF(nif);
+//        if (posicion != -1){
+//            if (gestionClientes.clientes[posicion].isActivo()){
+//                vista.muestraMensaje("No se puede dar de alta a un cliente activo\n");
+//                vista.muestraMensaje("Cliente dado de alta con éxito\n");
+//            }
+//            else gestionClientes.altaACliente(posicion);
+//        } else vista.muestraMensaje("El cliente introducido no existe\n");
+//        menuGeneral();
+//    }
 
     public void listarClientes(){
 
@@ -152,27 +151,29 @@ public class Controlador {
         }
     }
 
-    public void registraEquipos(){
+    public void daAltaEquipo(){
         String tipo, marca, modelo, numSerie;
         vista.muestraMensaje("**** Registra Equipos ****\n");
         vista.muestraMensaje("Introduce el nif del cliente activo al que se va a asociar este equipo: ");
         int posicion = gestionClientes.devuelvePOSPorNIF(s.next());
         if (posicion != -1){
-            vista.muestraMensaje("Introduce el número de serie del Equipo: ");
-            numSerie = s.next();
-            if (gestionEquipos.devuelvePosPorNumSerie(numSerie) == -1){
-                do {
-                    vista.muestraMensaje("Introduce el tipo de equipo (PC/portatil/impresora): ");
-                    tipo = s.next().toLowerCase();
-                    if (!tipo.equals("pc") && !tipo.equals("portatil") && !tipo.equals("impresora")) vista.muestraMensaje("Por favor, introduzca el tipo correcto\n");
-                } while (!tipo.equals("pc") && !tipo.equals("portatil") && !tipo.equals("impresora"));
-                vista.muestraMensaje("Introduce la marca del Equipo: ");
-                marca = s.next();
-                vista.muestraMensaje("Introduce el modelo del Equipo: ");
-                modelo = s.nextLine();
-                limpiaBuffer();
-                gestionEquipos.registraEquipos(new Equipo(numSerie, tipo, marca, modelo));
-            } else vista.muestraMensaje("Este equipo ya está registrado\n");
+            if (gestionClientes.clientes[posicion].isActivo()){
+                vista.muestraMensaje("Introduce el número de serie del Equipo: ");
+                numSerie = s.next();
+                if (gestionEquipos.devuelvePosPorNumSerie(numSerie) == -1){
+                    do {
+                        vista.muestraMensaje("Introduce el tipo de equipo (PC/portatil/impresora): ");
+                        tipo = s.next().toLowerCase();
+                        if (!tipo.equals("pc") && !tipo.equals("portatil") && !tipo.equals("impresora")) vista.muestraMensaje("Por favor, introduzca el tipo correcto\n");
+                    } while (!tipo.equals("pc") && !tipo.equals("portatil") && !tipo.equals("impresora"));
+                    vista.muestraMensaje("Introduce la marca del Equipo: ");
+                    marca = s.next();
+                    vista.muestraMensaje("Introduce el modelo del Equipo: ");
+                    modelo = s.nextLine();
+                    limpiaBuffer();
+                    gestionEquipos.registraEquipos(new Equipo(numSerie, tipo, marca, modelo));
+                } else vista.muestraMensaje("Este equipo ya está registrado\n");
+            } else vista.muestraMensaje("El cliente introducido está inactivo\n");
         } else vista.muestraMensaje("El cliente introducido no existe\n");
         menuGeneral();
     }
@@ -210,7 +211,7 @@ public class Controlador {
                     }
                 }
             } while (opcion != 4);
-        } else vista.muestraMensaje("El nif introducido no corresponde a ningún equipo registrado\n");
+        } else vista.muestraMensaje("El número de serie introducido no existe\n");
         menuGeneral();
     }
 
@@ -226,17 +227,17 @@ public class Controlador {
         menuGeneral();
     }
 
-    private void daAltaEquipo(){
-        limpiaBuffer();
-        vista.muestraMensaje("Introduce el numero de serie del equipo que desea dar de alta: ");
-        String numSerie = s.next();
-        int posicion = gestionEquipos.devuelvePosPorNumSerie(numSerie);
-        if (posicion != -1){
-            if (gestionEquipos.equipos[posicion].isActivo()) vista.muestraMensaje("No se puede dar de alta a un equipo activo\n");
-            else gestionEquipos.altaAEquipo(posicion);
-        } else vista.muestraMensaje("El equipo introducido no existe\n");
-        menuGeneral();
-    }
+//    private void daAltaEquipo(){
+//        limpiaBuffer();
+//        vista.muestraMensaje("Introduce el numero de serie del equipo que desea dar de alta: ");
+//        String numSerie = s.next();
+//        int posicion = gestionEquipos.devuelvePosPorNumSerie(numSerie);
+//        if (posicion != -1){
+//            if (gestionEquipos.equipos[posicion].isActivo()) vista.muestraMensaje("No se puede dar de alta a un equipo activo\n");
+//            else gestionEquipos.altaAEquipo(posicion);
+//        } else vista.muestraMensaje("El equipo introducido no existe\n");
+//        menuGeneral();
+//    }
 
     public void listarEquipos(){
 
@@ -266,9 +267,9 @@ public class Controlador {
             if (!analizaDato(costeManoObra, int.class)) vista.muestraMensaje(vista.datoErroneo());
             else {
                 limpiaBuffer();
-                vista.muestraMensaje("Estableciendo estado de reparación a recibido...");
+                vista.muestraMensaje("Estableciendo estado de reparación a recibido...\n");
                 gestionReparaciones.nuevaReparacion(new Reparacion(numSerie, diagnosticoInicial, costeManoObra));
-                vista.muestraMensaje("Se ha registrado la reparación con éxito 👍");
+                vista.muestraMensaje("Se ha registrado la reparación con éxito 👍\n");
             }
         } else vista.muestraMensaje("El equipo introducido no existe\n");
         menuGeneral();
@@ -279,8 +280,8 @@ public class Controlador {
         String idReparacion = s.nextLine();
         int posicion = gestionReparaciones.devuelvePosPorID(idReparacion);
         if (posicion != -1){
-            vista.muestraMensaje("El estado de esta reparacion es " + gestionReparaciones.reparaciones[posicion].getEstadoReparacion());
-        } else vista.muestraMensaje("La reparación introducida no existe");
+            vista.muestraMensaje("El estado de esta reparacion es " + gestionReparaciones.reparaciones[posicion].getEstadoReparacion() + "\n");
+        } else vista.muestraMensaje("La reparación introducida no existe\n");
 
     }
 

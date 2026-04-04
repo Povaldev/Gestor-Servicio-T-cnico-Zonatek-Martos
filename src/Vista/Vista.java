@@ -12,12 +12,11 @@ public class Vista {
     }
     public String menuCliente(){
         String muestra = "******* MENU CLIENTES *******\n";
-        muestra += "1. Registrar cliente\n";
+        muestra += "1. Dar de alta a un cliente\n";
         muestra += "2. Modificar cliente\n";
         muestra += "3. Dar de baja a un cliente\n";
-        muestra += "4. Dar de alta a un cliente\n";
-        muestra += "5. Listar todos los clientes\n";
-        muestra += "6. Salir\n";
+        muestra += "4. Listar todos los clientes\n";
+        muestra += "5. Salir\n";
         return muestra;
     }
 
