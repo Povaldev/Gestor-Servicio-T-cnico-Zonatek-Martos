@@ -3,12 +3,10 @@ package Modelo;
 import Controlador.Controlador;
 
 public class Equipo {
-    private int ID;
     private String numSerie, tipo, marca, modelo;
     private boolean activo;
 
     public Equipo(String numSerie, String tipo, String marca, String modelo){
-        this.ID = Controlador.generaIDs();
         this.numSerie = numSerie;
         this.tipo = tipo;
         this.marca = marca;
@@ -17,10 +15,6 @@ public class Equipo {
 
 
     // CRUD de Equipos -----------------------------------------------
-
-    public int getID() {
-        return ID;
-    }
 
     public String getNumSerie() {
         return numSerie;
@@ -40,10 +34,6 @@ public class Equipo {
 
     public boolean isActivo() {
         return activo;
-    }
-
-    public void setID(int ID) {
-        this.ID = ID;
     }
 
     public void setNumSerie(String numSerie) {

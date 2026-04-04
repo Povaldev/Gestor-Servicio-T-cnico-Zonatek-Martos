@@ -1,30 +1,44 @@
 package Controlador;
 
-import Modelo.Cliente;
-import Modelo.Equipo;
-import Modelo.GestionClientes;
-import Modelo.GestionEquipos;
+import Modelo.*;
 import Vista.Vista;
 
 import java.util.Scanner;
 
-public class  Controlador {
+public class Controlador {
     Scanner s = new Scanner(System.in);
     private final Vista vista = new Vista();
     private final GestionClientes gestionClientes = new GestionClientes(100);
-    private GestionEquipos gestionEquipos = new GestionEquipos(100);
+    private final GestionEquipos gestionEquipos = new GestionEquipos(100);
+    private final GestionReparaciones gestionReparaciones = new GestionReparaciones(100);
+    private final GestionRepuestos gestionRepuestos = new GestionRepuestos(100);
+
 
     public void menuGeneral(){
-        vista.muestraMensaje(vista.menuGeneral());
+        int opcion;
+        do {
+            vista.muestraMensaje(vista.menuGeneral());
+            opcion = s.nextInt();
+            switch (opcion) {
+                case 1 -> menuCliente();
+                case 2 -> menuEquipo();
+                case 3 -> menuReparacion();
+                case 4 -> vista.muestraMensaje("Saliendo...\n");
+                default -> vista.muestraMensaje("Por favor, introduzca la opción correspondiente\n");
+            }
+        } while (opcion != 4);
+    }
+
+    public void menuCliente(){
+        vista.muestraMensaje(vista.menuCliente());
         switch (s.nextInt()){
             case 1 -> registraCliente();
             case 2 -> modificaCliente();
             case 3 -> daBajaCliente();
             case 4 -> daAltaCliente();
-            case 5 -> registraEquipos();
-            case 6 -> modificaEquipo();
-            case 7 -> daBajaEquipo();
-            case 8 -> daAltaEquipo();
+            case 5 -> listarClientes();
+            case 6 -> menuGeneral();
+            default -> vista.muestraMensaje("Por favor, introduce la opción correspondiente\n");
         }
     }
 
@@ -122,6 +136,21 @@ public class  Controlador {
         menuGeneral();
     }
 
+    public void listarClientes(){
+
+    }
+
+    public void menuEquipo(){
+        vista.muestraMensaje(vista.menuEquipo());
+        switch (s.nextInt()){
+            case 1 -> daAltaEquipo();
+            case 2 -> listarEquipos();
+            case 3 -> modificaEquipo();
+            case 4 -> daBajaEquipo();
+            case 5 -> menuGeneral();
+            default -> vista.muestraMensaje("Por favor, introduce la opción correspondiente\n");
+        }
+    }
 
     public void registraEquipos(){
         String tipo, marca, modelo, numSerie;
@@ -147,7 +176,6 @@ public class  Controlador {
         } else vista.muestraMensaje("El cliente introducido no existe\n");
         menuGeneral();
     }
-
 
     public void modificaEquipo(){
         int opcion;
@@ -199,6 +227,7 @@ public class  Controlador {
     }
 
     private void daAltaEquipo(){
+        limpiaBuffer();
         vista.muestraMensaje("Introduce el numero de serie del equipo que desea dar de alta: ");
         String numSerie = s.next();
         int posicion = gestionEquipos.devuelvePosPorNumSerie(numSerie);
@@ -209,10 +238,65 @@ public class  Controlador {
         menuGeneral();
     }
 
+    public void listarEquipos(){
+
+    }
+
+    public void menuReparacion(){
+        vista.muestraMensaje(vista.menuReparacion());
+        switch (s.nextInt()){
+            case 1 -> nuevaReparacion();
+            case 2 -> estadoReparacion();
+            case 3 -> stockRepuestos();
+            case 4 -> listarReparaciones();
+            case 5 -> menuGeneral();
+            default -> vista.muestraMensaje("Por favor, introduce la opción correspondiente\n");
+        }
+    }
+
+    public void nuevaReparacion(){
+        limpiaBuffer();
+        vista.muestraMensaje("Introduce el equipo activo (número de serie) que desea reparar: ");
+        String numSerie = s.nextLine();
+        if (gestionEquipos.devuelvePosPorNumSerie(numSerie) != -1){
+            vista.muestraMensaje("Introduce el diagnóstico inicial del equipo: ");
+            String diagnosticoInicial = s.nextLine();
+            vista.muestraMensaje("Introduce el coste de mano de obra inicial:");
+            int costeManoObra = s.nextInt();
+            if (!analizaDato(costeManoObra, int.class)) vista.muestraMensaje(vista.datoErroneo());
+            else {
+                limpiaBuffer();
+                vista.muestraMensaje("Estableciendo estado de reparación a recibido...");
+                gestionReparaciones.nuevaReparacion(new Reparacion(numSerie, diagnosticoInicial, costeManoObra));
+                vista.muestraMensaje("Se ha registrado la reparación con éxito 👍");
+            }
+        } else vista.muestraMensaje("El equipo introducido no existe\n");
+        menuGeneral();
+    }
+
+    public void estadoReparacion(){
+        vista.muestraMensaje("Introduce el id de la reparación para gestionar su estado: ");
+        String idReparacion = s.nextLine();
+        int posicion = gestionReparaciones.devuelvePosPorID(idReparacion);
+        if (posicion != -1){
+            vista.muestraMensaje("El estado de esta reparacion es " + gestionReparaciones.reparaciones[posicion].getEstadoReparacion());
+        } else vista.muestraMensaje("La reparación introducida no existe");
+
+    }
+
+    public void stockRepuestos(){
+
+    }
+
+    public void listarReparaciones(){
+
+    }
 
 
 
+    public void pideRepuesto(){
 
+    }
 
 
 
@@ -226,8 +310,11 @@ public class  Controlador {
         s.nextLine();
     }
 
+    public boolean analizaDato(Object dato, Object datoDeseado){
+        return dato == datoDeseado;
+    }
+
     public static int generaIDs(){
         return (int) (Math.random() * 89999 + 10000);
     }
-
 }

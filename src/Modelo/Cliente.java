@@ -1,7 +1,5 @@
 package Modelo;
 
-import Controlador.Controlador;
-
 public class Cliente {
     private int ID;
     private String nombre, NIF, telefono, email, tipo;
@@ -13,7 +11,6 @@ public class Cliente {
         this.telefono = telefono;
         this.email = email;
         this.tipo = tipo;
-        this.ID = Controlador.generaIDs();
         this.activo = true;
     }
 
