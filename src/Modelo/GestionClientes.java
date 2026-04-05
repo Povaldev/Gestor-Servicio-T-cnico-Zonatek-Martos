@@ -52,21 +52,20 @@ public class GestionClientes {
 
     // CRUD de cliente -----------------------------------------------------
 
-    public void registraCliente(Cliente cliente){
+    public void altaACliente(Cliente cliente){
         clientes[cantClientes++] = cliente;
     }
-
 
     public void bajaACliente(int posicion){
         clientes[posicion].setActivo(false);
     }
 
-    public void altaACliente(int posicion){
-        clientes[posicion].setActivo(true);
-    }
-
-    public void muestraClientes(){
-
+    public String listarClientes(){
+        String muestra = "\n---- LISTADO DE TODOS LOS CLIENTES ----\n";
+        for (int i = 0; i < getCantClientes(); i++) {
+            muestra += clientes[i].toString();
+        }
+        return muestra;
     }
 
     public int devuelvePOSPorNIF(String nif){

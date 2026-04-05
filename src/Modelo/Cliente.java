@@ -71,8 +71,13 @@ public class Cliente {
     }
 
 
-    @Override
     public String toString() {
-        return super.toString();
+        String muestra = "\n----- Cliente con NIF " + this.getID() + "-----\n";
+                if (isActivo()) muestra += "Estado: Activo";
+                else muestra += "Estado: Inactivo";
+                muestra += "-Nombre: " + this.getNombre() + "\n";
+                muestra += "-Teléfono: " + this.getTelefono() + "\n";
+                muestra += "-Tipo: " + this.getTipo() + "\n";
+                return muestra;
     }
 }

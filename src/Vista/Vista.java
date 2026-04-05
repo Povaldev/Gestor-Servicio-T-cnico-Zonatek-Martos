@@ -52,21 +52,52 @@ public class Vista {
         return muestra;
     }
 
+    public String menuListarEquipos(){
+        String muestra = "\n**** Menu listado equipos ****\n";
+        muestra += "1. Mostrar todos los equipos\n";
+        muestra += "2. Filtrar equipos por cliente\n";
+        muestra += "3. Salir\n";
+        return muestra;
+    }
+
     public String menuReparacion(){
         String muestra = "******* MENU REPARACIONES *******\n";
         muestra += "1. Nueva reparación\n";
         muestra += "2. Estado reparación\n";
         muestra += "3. Repuestos disponibles\n";
-        muestra += "4. Listar todas las reparaciones\n";
+        muestra += "4. Mostar reparaciones\n";
         muestra += "5. Salir\n";
         return muestra;
     }
 
+    public String menuListarReparacion(){
+        String muestra = "\n**** Menu listado reparaciones ****\n";
+        muestra += "1. Mostrar todas las reparaciones\n";
+        muestra += "2. Filtrar reparaciones por cliente\n";
+        muestra += "3. Filtrar reparaciones por estado\n";
+        muestra += "4. Salir\n";
+        return muestra;
+    }
 
+    public String clienteInexistente(){
+        return "El cliente introducido no existe\n";
+    }
+
+    public String equipoInexistente(){
+        return "El equipo introducido no existe\n";
+    }
+
+    public String reparacionInexistente(){
+        return "La reparación introducida no existe\n";
+    }
 
 
     public String datoErroneo(){
         return "El tipo de dato introducido es erroneo";
+    }
+
+    public String opcionIncorrecta(){
+        return "Por favor, introduce la opción correspondiente\n";
     }
 
     public void muestraMensaje(String mensaje){

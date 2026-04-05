@@ -11,7 +11,6 @@ public class Controlador {
     private final GestionClientes gestionClientes = new GestionClientes(100);
     private final GestionEquipos gestionEquipos = new GestionEquipos(100);
     private final GestionReparaciones gestionReparaciones = new GestionReparaciones(100);
-    private final GestionRepuestos gestionRepuestos = new GestionRepuestos(100);
 
 
     public void menuGeneral(){
@@ -24,7 +23,7 @@ public class Controlador {
                 case 2 -> menuEquipo();
                 case 3 -> menuReparacion();
                 case 4 -> vista.muestraMensaje("Saliendo...\n");
-                default -> vista.muestraMensaje("Por favor, introduzca la opción correspondiente\n");
+                default -> vista.muestraMensaje(vista.opcionIncorrecta());
             }
         } while (opcion != 4);
     }
@@ -37,16 +36,16 @@ public class Controlador {
             case 3 -> daBajaCliente();
             case 4 -> listarClientes();
             case 5 -> menuGeneral();
-            default -> vista.muestraMensaje("Por favor, introduce la opción correspondiente\n");
+            default -> vista.muestraMensaje(vista.opcionIncorrecta());
         }
     }
 
     public void daAltaCliente(){
+        limpiaBuffer();
         int posicion;
         String nif, telefono, email, tipo;
-        vista.muestraMensaje("**** Registro del Cliente ****\n");
+        vista.muestraMensaje("**** Dar de alta un cliente ****\n");
         vista.muestraMensaje("Introduce el nombre completo: ");
-        limpiaBuffer();
         String nombreCompleto = s.nextLine();
         do {
             vista.muestraMensaje("Introduce el NIF: ");
@@ -61,10 +60,10 @@ public class Controlador {
             do {
                 vista.muestraMensaje("Introduce el tipo (particular/empresa): ");
                 tipo = s.next().toLowerCase();
-                if (!tipo.equals("particular") && !tipo.equals("empresa")) vista.muestraMensaje("Por favor, introduce el tipo correspondiente\n");
+                if (!tipo.equals("particular") && !tipo.equals("empresa")) vista.muestraMensaje(vista.datoErroneo());
             } while (!tipo.equals("particular") && !tipo.equals("empresa"));
-            gestionClientes.registraCliente(new Cliente(nombreCompleto, nif, telefono, email, tipo));
-            menuGeneral();
+            gestionClientes.altaACliente(new Cliente(nombreCompleto, nif, telefono, email, tipo));
+            menuCliente();
     }
 
     public void modificaCliente(){
@@ -98,12 +97,12 @@ public class Controlador {
                         gestionClientes.clientes[posicion].setTipo(s.next());
                         break;
                     case 6:
-                        vista.muestraMensaje("Saliendo...\n");
+                        vista.muestraMensaje("Saliendo al menu de clientes...\n");
                         break;
                 }
             } while (opcion != 6);
         } else vista.muestraMensaje("El nif introducido no corresponde a ningún cliente registrado\n");
-        menuGeneral();
+        menuCliente();
     }
 
     private void daBajaCliente(){
@@ -116,46 +115,33 @@ public class Controlador {
                 vista.muestraMensaje("Cliente dado de baja con éxito\n");
             }
             else vista.muestraMensaje("No se puede dar de baja a un cliente inactivo\n");
-        } else vista.muestraMensaje("El cliente introducido no existe\n");
+        } else vista.muestraMensaje(vista.clienteInexistente());
 
-        menuGeneral();
+        menuCliente();
     }
 
-//    private void daAltaCliente(){
-//        vista.muestraMensaje("Introduce nif del cliente que desea dar de alta: ");
-//        String nif = s.next();
-//        int posicion = gestionClientes.devuelvePOSPorNIF(nif);
-//        if (posicion != -1){
-//            if (gestionClientes.clientes[posicion].isActivo()){
-//                vista.muestraMensaje("No se puede dar de alta a un cliente activo\n");
-//                vista.muestraMensaje("Cliente dado de alta con éxito\n");
-//            }
-//            else gestionClientes.altaACliente(posicion);
-//        } else vista.muestraMensaje("El cliente introducido no existe\n");
-//        menuGeneral();
-//    }
-
     public void listarClientes(){
-
+        vista.muestraMensaje(gestionClientes.listarClientes());
     }
 
     public void menuEquipo(){
         vista.muestraMensaje(vista.menuEquipo());
         switch (s.nextInt()){
             case 1 -> daAltaEquipo();
-            case 2 -> listarEquipos();
+            case 2 -> menuListarEquipos();
             case 3 -> modificaEquipo();
             case 4 -> daBajaEquipo();
             case 5 -> menuGeneral();
-            default -> vista.muestraMensaje("Por favor, introduce la opción correspondiente\n");
+            default -> vista.muestraMensaje(vista.opcionIncorrecta());
         }
     }
 
     public void daAltaEquipo(){
         String tipo, marca, modelo, numSerie;
-        vista.muestraMensaje("**** Registra Equipos ****\n");
+        vista.muestraMensaje("**** Dar de alta un equipo ****\n");
         vista.muestraMensaje("Introduce el nif del cliente activo al que se va a asociar este equipo: ");
-        int posicion = gestionClientes.devuelvePOSPorNIF(s.next());
+        String nif = s.next();
+        int posicion = gestionClientes.devuelvePOSPorNIF(nif);
         if (posicion != -1){
             if (gestionClientes.clientes[posicion].isActivo()){
                 vista.muestraMensaje("Introduce el número de serie del Equipo: ");
@@ -164,18 +150,18 @@ public class Controlador {
                     do {
                         vista.muestraMensaje("Introduce el tipo de equipo (PC/portatil/impresora): ");
                         tipo = s.next().toLowerCase();
-                        if (!tipo.equals("pc") && !tipo.equals("portatil") && !tipo.equals("impresora")) vista.muestraMensaje("Por favor, introduzca el tipo correcto\n");
+                        if (!tipo.equals("pc") && !tipo.equals("portatil") && !tipo.equals("impresora")) vista.muestraMensaje(vista.datoErroneo());
                     } while (!tipo.equals("pc") && !tipo.equals("portatil") && !tipo.equals("impresora"));
                     vista.muestraMensaje("Introduce la marca del Equipo: ");
                     marca = s.next();
                     vista.muestraMensaje("Introduce el modelo del Equipo: ");
                     modelo = s.nextLine();
                     limpiaBuffer();
-                    gestionEquipos.registraEquipos(new Equipo(numSerie, tipo, marca, modelo));
+                    gestionEquipos.altaAEquipo(new Equipo(numSerie, nif, tipo, marca, modelo));
                 } else vista.muestraMensaje("Este equipo ya está registrado\n");
             } else vista.muestraMensaje("El cliente introducido está inactivo\n");
-        } else vista.muestraMensaje("El cliente introducido no existe\n");
-        menuGeneral();
+        } else vista.muestraMensaje(vista.clienteInexistente());
+        menuEquipo();
     }
 
     public void modificaEquipo(){
@@ -206,13 +192,13 @@ public class Controlador {
                         vista.muestraMensaje("Saliendo...\n");
                         break;
                     default: {
-                        vista.muestraMensaje("Por favor, introduce la opción correspondiente\n");
+                        vista.muestraMensaje(vista.opcionIncorrecta());
                         break;
                     }
                 }
             } while (opcion != 4);
-        } else vista.muestraMensaje("El número de serie introducido no existe\n");
-        menuGeneral();
+        } else vista.muestraMensaje(vista.equipoInexistente());
+        menuEquipo();
     }
 
     private void daBajaEquipo(){
@@ -222,25 +208,29 @@ public class Controlador {
         if (posicion != -1){
             if (gestionEquipos.equipos[posicion].isActivo()) gestionEquipos.bajaAEquipo(posicion);
             else vista.muestraMensaje("No se puede dar de baja a un equipo inactivo\n");
-        } else vista.muestraMensaje("El equipo introducido no existe\n");
+        } else vista.muestraMensaje(vista.equipoInexistente());
 
-        menuGeneral();
+        menuEquipo();
     }
 
-//    private void daAltaEquipo(){
-//        limpiaBuffer();
-//        vista.muestraMensaje("Introduce el numero de serie del equipo que desea dar de alta: ");
-//        String numSerie = s.next();
-//        int posicion = gestionEquipos.devuelvePosPorNumSerie(numSerie);
-//        if (posicion != -1){
-//            if (gestionEquipos.equipos[posicion].isActivo()) vista.muestraMensaje("No se puede dar de alta a un equipo activo\n");
-//            else gestionEquipos.altaAEquipo(posicion);
-//        } else vista.muestraMensaje("El equipo introducido no existe\n");
-//        menuGeneral();
-//    }
+    public void menuListarEquipos(){
+        vista.muestraMensaje(vista.menuListarEquipos());
+        switch (s.nextInt()){
+            case 1 -> listarEquipos();
+            case 2 -> listarEquiposPorCliente();
+            case 3 -> menuEquipo();
+        }
+    }
 
     public void listarEquipos(){
+        limpiaBuffer();
+        vista.muestraMensaje(gestionEquipos.listarEquipos());
+    }
 
+    public void listarEquiposPorCliente(){
+        limpiaBuffer();
+        vista.muestraMensaje("Introduce el ID del cliente para filtrar");
+        vista.muestraMensaje(gestionEquipos.listarEquiposPorCliente(s.nextLine()));
     }
 
     public void menuReparacion(){
@@ -248,10 +238,10 @@ public class Controlador {
         switch (s.nextInt()){
             case 1 -> nuevaReparacion();
             case 2 -> estadoReparacion();
-            case 3 -> stockRepuestos();
-            case 4 -> listarReparaciones();
+            case 3 -> anadeRepuestos();
+            case 4 -> menuListarReparacion();
             case 5 -> menuGeneral();
-            default -> vista.muestraMensaje("Por favor, introduce la opción correspondiente\n");
+            default -> vista.muestraMensaje(vista.opcionIncorrecta());
         }
     }
 
@@ -262,38 +252,114 @@ public class Controlador {
         if (gestionEquipos.devuelvePosPorNumSerie(numSerie) != -1){
             vista.muestraMensaje("Introduce el diagnóstico inicial del equipo: ");
             String diagnosticoInicial = s.nextLine();
-            vista.muestraMensaje("Introduce el coste de mano de obra inicial:");
+            vista.muestraMensaje("Introduce el coste de mano de obra inicial: ");
             int costeManoObra = s.nextInt();
-            if (!analizaDato(costeManoObra, int.class)) vista.muestraMensaje(vista.datoErroneo());
+            if (!analizaDato(costeManoObra, 1)) vista.muestraMensaje(vista.datoErroneo());
             else {
                 limpiaBuffer();
-                vista.muestraMensaje("Estableciendo estado de reparación a recibido...\n");
+                vista.muestraMensaje("Estableciendo estado de reparación a 'recibido'...\n");
                 gestionReparaciones.nuevaReparacion(new Reparacion(numSerie, diagnosticoInicial, costeManoObra));
                 vista.muestraMensaje("Se ha registrado la reparación con éxito 👍\n");
+                vista.muestraMensaje("ID de reparación: " + gestionReparaciones.reparaciones[(gestionReparaciones.cantidadReparaciones)-1].getIdReparacion() + "\n");
             }
-        } else vista.muestraMensaje("El equipo introducido no existe\n");
-        menuGeneral();
+        } else vista.muestraMensaje(vista.equipoInexistente());
+        menuReparacion();
     }
 
     public void estadoReparacion(){
+        limpiaBuffer();
         vista.muestraMensaje("Introduce el id de la reparación para gestionar su estado: ");
         String idReparacion = s.nextLine();
         int posicion = gestionReparaciones.devuelvePosPorID(idReparacion);
         if (posicion != -1){
-            vista.muestraMensaje("El estado de esta reparacion es " + gestionReparaciones.reparaciones[posicion].getEstadoReparacion() + "\n");
-        } else vista.muestraMensaje("La reparación introducida no existe\n");
-
+            // Extraer este tocho de codigo en finciones independientes en gestion Reparaciones
+            Reparacion r = gestionReparaciones.reparaciones[posicion];
+            int posicionEstado = r.getEstadoReparacion().ordinal();
+            // EstadoReparacion estadoReparacionActual = EstadoReparacion.values()[posicionEstado];
+            EstadoReparacion siguienteEstadoReparacion = EstadoReparacion.values()[posicionEstado+1];
+            // -------------------------------------------------------------------------------------
+            vista.muestraMensaje("El estado de esta reparacion es " + r.getEstadoReparacion() + "\n");
+            vista.muestraMensaje("¿Avanzar al siguiente estado de reparación? (" + siguienteEstadoReparacion +") (s/n)\n");
+            if (s.nextLine().equals("s")) r.setEstadoReparacion(siguienteEstadoReparacion);
+        } else vista.muestraMensaje(vista.reparacionInexistente());
+        menuReparacion();
     }
 
-    public void stockRepuestos(){
+    public void anadeRepuestos(){
+        int cantidad, precio;
+        vista.muestraMensaje("Introduce el ID de la reparación a la que desea añadir un repuesto: ");
+        String idReparacion = s.nextLine();
+        int posicion = gestionReparaciones.devuelvePosPorID(idReparacion);
+        if (posicion != -1){
+            vista.muestraMensaje("Indica la descripción del repuesto: ");
+            String descripcion = s.nextLine();
+            do {
+                vista.muestraMensaje("Introduce la cantidad de este repuesto: ");
+                cantidad = s.nextInt();
+                if (!analizaDato(cantidad, 1)) vista.muestraMensaje(vista.datoErroneo());
+            } while (!analizaDato(cantidad, 1));
+            do {
+                vista.muestraMensaje("Introduce el precio de este repuesto: ");
+                precio = s.nextInt();
+                if (!analizaDato(precio, 1)) vista.muestraMensaje(vista.datoErroneo());
+            } while (!analizaDato(precio, 1));
+            gestionReparaciones.reparaciones[posicion].anadeRepuestos(new Repuesto(idReparacion, descripcion, cantidad, precio));
+        } else vista.muestraMensaje(vista.reparacionInexistente());
+        menuReparacion();
+    }
 
+    public void menuListarReparacion(){
+        vista.muestraMensaje(vista.menuListarReparacion());
+        switch (s.nextInt()){
+            case 1 -> listarReparaciones();
+            case 2 -> listarReparacionesPorEstado();
+            case 3 -> listarReparacionesPorCliente();
+            case 4 -> menuReparacion();
+            default -> vista.muestraMensaje(vista.opcionIncorrecta());
+        }
     }
 
     public void listarReparaciones(){
+        vista.muestraMensaje(gestionReparaciones.listarReparaciones());
+        menuReparacion();
+    }
+
+    /// listarReparacionesPorCliente
+    /// Función que muestra las reparaciones filtrada por cliente.
+    /// Se le pregunta al usuario el NIF del cliente y se buscan los equipos asociados
+    /// a este cliente dentro del array general de equipos. Posteriormente se buscan
+    /// todas las reparaciones de los equipos asociados en el array general de reparaciones,
+    /// utilizando identificadores únicos por cada modelo. A continuación, se extraen los IDs
+    /// de las reparaciones que coinciden con el criterio de búsqueda desde el array general
+    /// de reparaciones en gestionReparaciones y se asignan a un array de String auxiliar.
+    /// Por último se llama a la función 'listarReparacionesPorCliente()' de 'gestionCliente'
+    /// pasandole el NIF del cliente y el array de IDs auxiliar creado devolviendo un String
+    /// con la lista completa de las reparaciones filtradas que se muestran llamando a la función
+    /// 'muestraMensaje' en 'Vista'.
+
+    public void listarReparacionesPorCliente(){
+        String[] IDsReparacionesAux = new String[100];
+        int cantIDsReparacionesAux = 0;
+        vista.muestraMensaje("Introduce el nif del cliente correspondiente: ");
+        String nifCliente = s.nextLine();
+        if (gestionClientes.devuelvePOSPorNIF(nifCliente) != -1){
+            for (int i = 0; i < gestionEquipos.getCantEquipos(); i++) {
+                if (gestionEquipos.equipos[i].getNifCliente().equals(nifCliente)){
+                    for (int j = 0; j < gestionReparaciones.getCantidadReparaciones(); j++) {
+                        if (gestionEquipos.equipos[i].getNumSerie().equals(gestionReparaciones.reparaciones[j].getNumSerieEquipo())) IDsReparacionesAux[cantIDsReparacionesAux++] = gestionReparaciones.reparaciones[j].getIdReparacion();
+                    }
+                }
+            }
+            vista.muestraMensaje(gestionReparaciones.listarReparacionesPorCliente(nifCliente, IDsReparacionesAux, cantIDsReparacionesAux));
+        } else vista.muestraMensaje(vista.clienteInexistente());
 
     }
 
-
+    public void listarReparacionesPorEstado(){
+        vista.muestraMensaje("Introduce el estado de reparación:");
+        EstadoReparacion estadoReparacion = EstadoReparacion.valueOf(s.nextLine().toUpperCase());
+        vista.muestraMensaje(gestionReparaciones.listarReparacionesPorEstado(estadoReparacion));
+    }
 
     public void pideRepuesto(){
 
@@ -312,7 +378,7 @@ public class Controlador {
     }
 
     public boolean analizaDato(Object dato, Object datoDeseado){
-        return dato == datoDeseado;
+        return dato.getClass() == datoDeseado.getClass();
     }
 
     public static int generaIDs(){

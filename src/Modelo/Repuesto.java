@@ -4,13 +4,10 @@ import Controlador.Controlador;
 
 public class Repuesto {
 
-    private String repuestoID;
-    private String reparacionID;
-    private String descripcion;
-    private String cantidad;
-    private int precio;
+    private String repuestoID, reparacionID, descripcion;
+    private int precio, cantidad;
 
-    public Repuesto(String reparacionID, String descripcion, String cantidad, int precio){
+    public Repuesto(String reparacionID, String descripcion, int cantidad, int precio){
         this.repuestoID = String.valueOf(Controlador.generaIDs());
         this.reparacionID = reparacionID;
         this.descripcion = descripcion;
@@ -30,7 +27,7 @@ public class Repuesto {
         return descripcion;
     }
 
-    public String getCantidad() {
+    public int getCantidad() {
         return cantidad;
     }
 
@@ -50,11 +47,19 @@ public class Repuesto {
         this.descripcion = descripcion;
     }
 
-    public void setCantidad(String cantidad) {
+    public void setCantidad(int cantidad) {
         this.cantidad = cantidad;
     }
 
     public void setPrecio(int precio) {
         this.precio = precio;
+    }
+
+    public String toString() {
+        return "\n------ Repuesto con ID " + this.repuestoID + " ------\n"+
+                "-Descripción: " + this.descripcion + "\n" +
+                "-Stock disponible: " + this.cantidad + "\n" +
+                "-Precio: " + this.precio + "\n" +
+                "------------------------------------\n";
     }
 }

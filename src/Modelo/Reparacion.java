@@ -1,11 +1,14 @@
 package Modelo;
 
+import com.sun.jdi.LongValue;
+
+import java.time.LocalDate;
+
 public class Reparacion {
 
-    private String idReparacion;
-    private String numSerieEquipo;
-    private String diagnostico;
-    private int costeManoObra;
+    private String idReparacion, numSerieEquipo, diagnostico;
+    private LocalDate fechaEntrada;
+    private int costeManoObra, cantidadRepuestos;
     private EstadoReparacion estadoReparacion;
     private Repuesto[] repuestos;
 
@@ -13,6 +16,7 @@ public class Reparacion {
         this.idReparacion = String.valueOf(Controlador.Controlador.generaIDs());
         this.numSerieEquipo = numSerieEquipo;
         this.diagnostico = diagnostico;
+        this.fechaEntrada = LocalDate.now();
         this.costeManoObra = costeManoObra;
         this.estadoReparacion = EstadoReparacion.RECIBIDO;
         this.repuestos = new Repuesto[100];
@@ -30,12 +34,28 @@ public class Reparacion {
         return diagnostico;
     }
 
+    public LocalDate getFechaEntrada() {
+        return fechaEntrada;
+    }
+
     public int getCosteManoObra() {
         return costeManoObra;
     }
 
+    public int getPrecioTotal(){
+        int precioTotal = getCosteManoObra();
+        for (int i = 0; i < getCantidadRepuestos(); i++) {
+            precioTotal += repuestos[i].getPrecio();
+        }
+        return precioTotal;
+    }
+
     public EstadoReparacion getEstadoReparacion() {
         return estadoReparacion;
+    }
+
+    public int getCantidadRepuestos() {
+        return cantidadRepuestos;
     }
 
     public void setNumSerieEquipo(String numSerieEquipo) {
@@ -52,5 +72,28 @@ public class Reparacion {
 
     public void setEstadoReparacion(EstadoReparacion estadoReparacion) {
         this.estadoReparacion = estadoReparacion;
+    }
+
+    public void anadeRepuestos(Repuesto repuesto){
+        repuestos[cantidadRepuestos++] = repuesto;
+    }
+
+    public String muestraRepuestos(){
+        String muestraRepuestos = "";
+        for (int i = 0; i < getCantidadRepuestos(); i++) {
+            muestraRepuestos += this.repuestos[i].toString();
+        }
+        return muestraRepuestos;
+    }
+
+
+    public String toString() {
+        return "----- Reparación con ID " + this.getIdReparacion() + " -----\n" +
+                "ID del Equipo: " + this.getNumSerieEquipo() + "\n" +
+                "Diagnóstico: " + this.getDiagnostico() + "\n" +
+                "Estado de la reparación: " + this.getEstadoReparacion() + "\n" +
+                "Fecha de entrada: " + this.getFechaEntrada() + "\n" +
+                "Coste Total: " + this.getPrecioTotal() + " €\n" +
+                "----------------------------------\n";
     }
 }
