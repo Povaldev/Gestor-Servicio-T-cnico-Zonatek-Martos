@@ -23,7 +23,7 @@ public class GestionEquipos {
     }
 
     public void guardarEquipos() {
-        try (PrintWriter pw = new PrintWriter(new FileWriter("equipos.csv"))) {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(Config.EQUIPOS_CSV))) {
             pw.println("numSerie,nifCliente,tipo,marca,modelo,activo");
 
             for (int i = 0; i < cantEquipos; i++) {
@@ -45,7 +45,7 @@ public class GestionEquipos {
     public void cargarEquipos() {
         cantEquipos = 0;
 
-        try (BufferedReader br = new BufferedReader(new FileReader("equipos.csv"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(Config.EQUIPOS_CSV))) {
             br.readLine();
 
             String linea;
@@ -57,9 +57,9 @@ public class GestionEquipos {
                         e[1],
                         e[2],
                         e[3],
-                        e[4],
-                        Boolean.parseBoolean(e[5])
+                        e[4]
                 );
+                eq.setActivo(Boolean.parseBoolean(e[5]));
 
                 if (cantEquipos < equipos.length) {
                     equipos[cantEquipos++] = eq;
@@ -72,7 +72,7 @@ public class GestionEquipos {
 
 
 
-    // CRUD de Equipo -------------------------------------------------
+   
     public void altaAEquipo(Equipo equipo){
         equipos[cantEquipos++] = equipo;
     }

@@ -2,6 +2,7 @@ package Vista;
 
 public class Vista {
 
+
     public String menuGeneral(){
         String muestra = "\n******* MENU GENERAL *******\n";
         muestra += "1. Menu Clientes\n";

@@ -23,7 +23,7 @@ public class GestionClientes {
     public Cliente[] cargarClientes() {
         cantClientes = 0;
 
-        try (BufferedReader br = new BufferedReader(new FileReader("clientes.csv"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(Config.CLIENTES_CSV))) {
             br.readLine();
 
             String linea;
@@ -35,9 +35,9 @@ public class GestionClientes {
                         c[1],
                         c[2],
                         c[3],
-                        c[4],
-                        Boolean.parseBoolean(c[5])
+                        c[4]
                 );
+                cli.setActivo(Boolean.parseBoolean(c[5]));
 
                 if (cantClientes < clientes.length) {
                     clientes[cantClientes++] = cli;
@@ -54,7 +54,7 @@ public class GestionClientes {
 
 
     public void guardarClientes() {
-        try (PrintWriter pw = new PrintWriter(new FileWriter("clientes.csv"))) {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(Config.CLIENTES_CSV))) {
             pw.println("nombre,NIF,telefono,email,tipo,activo");
 
             for (int i = 0; i < cantClientes; i++) {

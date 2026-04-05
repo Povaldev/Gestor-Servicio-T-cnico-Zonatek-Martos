@@ -14,6 +14,14 @@ public class Controlador {
     private final GestionRepuestos gestionRepuestos = new GestionRepuestos(100);
 
 
+    public void cargarDatos(){
+        gestionClientes.cargarClientes();
+        gestionEquipos.cargarEquipos();
+        gestionReparaciones.cargarReparaciones();
+        gestionRepuestos.cargarRepuestos();
+        menuGeneral();
+    }
+
     public void menuGeneral(){
         int opcion;
         do {
@@ -64,6 +72,7 @@ public class Controlador {
                 if (!tipo.equals("particular") && !tipo.equals("empresa")) vista.muestraMensaje(vista.datoErroneo());
             } while (!tipo.equals("particular") && !tipo.equals("empresa"));
             gestionClientes.altaACliente(new Cliente(nombreCompleto, nif, telefono, email, tipo));
+            gestionClientes.guardarClientes();
             vista.muestraMensaje("Cliente registrado ✅\n");
             menuCliente();
     }
@@ -80,25 +89,30 @@ public class Controlador {
                     case 1:
                         vista.muestraMensaje("Introduce el nuevo nif: ");
                         gestionClientes.clientes[posicion].setNIF(s.next());
+                        gestionClientes.guardarClientes();
                         break;
                     case 2:
                         vista.muestraMensaje("Introduce el nuevo nombre completo: ");
                         gestionClientes.clientes[posicion].setNombre(s.nextLine());
+                        gestionClientes.guardarClientes();
                         limpiaBuffer();
                         break;
                     case 3:
                         vista.muestraMensaje("Introduce el nuevo teléfono: ");
                         gestionClientes.clientes[posicion].setTelefono(s.next());
+                        gestionClientes.guardarClientes();
                         break;
                     case 4:
                         vista.muestraMensaje("Introduce el nuevo email: ");
                         gestionClientes.clientes[posicion].setEmail(s.next());
+                        gestionClientes.guardarClientes();
                         break;
                     case 5:
                         vista.muestraMensaje("Introduce el tipo de cliente del que se trata (particular/empresa): ");
                         String tipo = s.next().toLowerCase();
                         if (tipo.equals("particular") || tipo.equals("empresa")){
                             gestionClientes.clientes[posicion].setTipo(tipo);
+                            gestionClientes.guardarClientes();
                         } else vista.muestraMensaje(vista.datoErroneo());
                         break;
                     case 6:
@@ -117,6 +131,7 @@ public class Controlador {
         if (posicion != -1){
             if (gestionClientes.clientes[posicion].isActivo()){
                 gestionClientes.bajaACliente(posicion);
+                gestionClientes.guardarClientes();
                 vista.muestraMensaje("Cliente dado de baja con éxito ✅\n");
             }
             else vista.muestraMensaje("No se puede dar de baja a un cliente inactivo\n");
@@ -164,6 +179,8 @@ public class Controlador {
                     modelo = s.nextLine();
                     limpiaBuffer();
                     gestionEquipos.altaAEquipo(new Equipo(numSerie, nif, tipo, marca, modelo));
+                    gestionEquipos.guardarEquipos();
+                    vista.muestraMensaje("Se ha dado de alta correctamente el equipo ✅");
                 } else vista.muestraMensaje("Este equipo ya está registrado\n");
             } else vista.muestraMensaje("El cliente introducido está inactivo\n");
         } else vista.muestraMensaje(vista.clienteInexistente());
@@ -183,15 +200,18 @@ public class Controlador {
                     case 1:
                         vista.muestraMensaje("Introduce el tipo de equipo que se trata (PC/portatil/impresora): ");
                         gestionEquipos.equipos[posicion].setTipo(s.next());
+                        gestionEquipos.guardarEquipos();
                         break;
                     case 2:
                         vista.muestraMensaje("Introduce la nueva marca: ");
                         gestionEquipos.equipos[posicion].setMarca(s.nextLine());
+                        gestionEquipos.guardarEquipos();
                         limpiaBuffer();
                         break;
                     case 3:
                         vista.muestraMensaje("Introduce el nuevo modelo: ");
                         gestionEquipos.equipos[posicion].setModelo(s.nextLine());
+                        gestionEquipos.guardarEquipos();
                         limpiaBuffer();
                         break;
                     case 4:
@@ -214,6 +234,7 @@ public class Controlador {
         if (posicion != -1){
             if (gestionEquipos.equipos[posicion].isActivo()){
                 gestionEquipos.bajaAEquipo(posicion);
+                gestionEquipos.guardarEquipos();
                 vista.muestraMensaje("Equipo dado de baja con éxito ✅");
             }
             else vista.muestraMensaje("No se puede dar de baja a un equipo inactivo\n");
@@ -270,6 +291,7 @@ public class Controlador {
                 limpiaBuffer();
                 vista.muestraMensaje("Estableciendo estado de reparación a 'recibido'...\n");
                 gestionReparaciones.nuevaReparacion(new Reparacion(numSerie, diagnosticoInicial, costeManoObra));
+                gestionReparaciones.guardarReparaciones();
                 vista.muestraMensaje("Se ha registrado la reparación con éxito ✅\n");
                 vista.muestraMensaje("ID de reparación: " + gestionReparaciones.reparaciones[(gestionReparaciones.cantidadReparaciones)-1].getIdReparacion() + "\n");
             } else vista.muestraMensaje("No se puede crear una reparación de un equipo inactivo");
@@ -283,17 +305,14 @@ public class Controlador {
         String idReparacion = s.nextLine();
         int posicion = gestionReparaciones.devuelvePosPorID(idReparacion);
         if (posicion != -1){
-            // Extraer este tocho de codigo en finciones independientes en gestion Reparaciones
             Reparacion r = gestionReparaciones.reparaciones[posicion];
             int posicionEstado = r.getEstadoReparacion().ordinal();
-            // EstadoReparacion estadoReparacionActual = EstadoReparacion.values()[posicionEstado];
             EstadoReparacion siguienteEstadoReparacion = EstadoReparacion.values()[posicionEstado+1];
-            // -------------------------------------------------------------------------------------
             vista.muestraMensaje("El estado de esta reparacion es " + r.getEstadoReparacion() + "\n");
             vista.muestraMensaje("¿Avanzar al siguiente estado de reparación? (" + siguienteEstadoReparacion +") (s/n)\n");
             if (s.nextLine().equals("s")){
                 r.setEstadoReparacion(siguienteEstadoReparacion);
-                vista.muestraMensaje("Estado de reparación avanzado a " + siguienteEstadoReparacion + " con exito ✅");
+                vista.muestraMensaje("Estado de reparación avanzado a " + siguienteEstadoReparacion + " con éxito ✅");
             }
         } else vista.muestraMensaje(vista.reparacionInexistente());
         menuReparacion();
@@ -314,6 +333,8 @@ public class Controlador {
             precio = s.nextInt();
             gestionReparaciones.reparaciones[posicion].anadeRepuesto(new Repuesto(idReparacion, descripcion, cantidad, precio));
             gestionRepuestos.anadeRepuesto(new Repuesto(idReparacion, descripcion, cantidad, precio));
+            gestionRepuestos.guardarRepuestos();
+            vista.muestraMensaje("Se ha añadido el repuesto con éxito ✅");
         } else vista.muestraMensaje(vista.reparacionInexistente());
         menuReparacion();
     }

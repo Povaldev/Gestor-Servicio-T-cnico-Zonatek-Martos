@@ -26,7 +26,7 @@ public class GestionRepuestos {
     public Repuesto[] cargarRepuestos() {
         cantRepuestos = 0;
 
-        try (BufferedReader br = new BufferedReader(new FileReader("repuestos.csv"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(Config.REPUESTOS_CSV))) {
             br.readLine(); // cabecera
 
             String linea;
@@ -34,13 +34,12 @@ public class GestionRepuestos {
                 String[] r = linea.split(",");
 
                 Repuesto rep = new Repuesto(
-                        r[0],
                         r[1],
                         r[2],
-                        Double.parseDouble(r[3]),
-                        Integer.parseInt(r[4]),
-                        Boolean.parseBoolean(r[5])
+                        Integer.parseInt(r[3]),
+                        Integer.parseInt(r[4])
                 );
+                rep.setRepuestoID(r[0]);
 
                 if (cantRepuestos < repuestos.length) {
                     repuestos[cantRepuestos++] = rep;
@@ -56,7 +55,7 @@ public class GestionRepuestos {
 
 
     public void guardarRepuestos() {
-        try (PrintWriter pw = new PrintWriter(new FileWriter("repuestos.csv"))) {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(Config.REPUESTOS_CSV))) {
             pw.println("repuestoID,reparacionID,descripcion,cantidad,precio");
 
             for (int i = 0; i < cantRepuestos; i++) {
@@ -65,8 +64,8 @@ public class GestionRepuestos {
                         r.getRepuestoID() + "," +
                                 r.getReparacionID() + "," +
                                 r.getDescripcion() + "," +
-                                r.getCantidad()+ "," +
-                                r.getPrecio() + ","
+                                r.getCantidad() + "," +
+                                r.getPrecio()
                 );
             }
 
@@ -74,7 +73,5 @@ public class GestionRepuestos {
             e.printStackTrace();
         }
     }
-
-
 
 }
