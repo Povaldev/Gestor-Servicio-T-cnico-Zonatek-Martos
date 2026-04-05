@@ -1,7 +1,5 @@
 package Modelo;
 
-import com.sun.jdi.LongValue;
-
 import java.time.LocalDate;
 
 public class Reparacion {
@@ -74,7 +72,15 @@ public class Reparacion {
         this.estadoReparacion = estadoReparacion;
     }
 
-    public void anadeRepuestos(Repuesto repuesto){
+    public void setFechaEntrada(LocalDate fechaEntrada) {
+        this.fechaEntrada = fechaEntrada;
+    }
+
+    public void setCantidadRepuestos(int cantidadRepuestos) {
+        this.cantidadRepuestos = cantidadRepuestos;
+    }
+
+    public void anadeRepuesto(Repuesto repuesto){
         repuestos[cantidadRepuestos++] = repuesto;
     }
 

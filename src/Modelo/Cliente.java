@@ -1,7 +1,6 @@
 package Modelo;
 
 public class Cliente {
-    private int ID;
     private String nombre, NIF, telefono, email, tipo;
     private boolean activo;
 
@@ -12,10 +11,6 @@ public class Cliente {
         this.email = email;
         this.tipo = tipo;
         this.activo = true;
-    }
-
-    public int getID() {
-        return ID;
     }
 
     public String getTipo() {
@@ -40,10 +35,6 @@ public class Cliente {
 
     public boolean isActivo() {
         return activo;
-    }
-
-    public void setID(int ID) {
-        this.ID = ID;
     }
 
     public void setNombre(String nombre) {
@@ -72,12 +63,13 @@ public class Cliente {
 
 
     public String toString() {
-        String muestra = "\n----- Cliente con NIF " + this.getID() + "-----\n";
-                if (isActivo()) muestra += "Estado: Activo";
-                else muestra += "Estado: Inactivo";
+        String muestra = "\n----- Cliente con NIF " + this.getNIF() + "-----\n";
+                if (isActivo()) muestra += "Estado: Activo\n";
+                else muestra += "Estado: Inactivo\n";
                 muestra += "-Nombre: " + this.getNombre() + "\n";
                 muestra += "-Teléfono: " + this.getTelefono() + "\n";
                 muestra += "-Tipo: " + this.getTipo() + "\n";
+                muestra += "--------------------------";
                 return muestra;
     }
 }

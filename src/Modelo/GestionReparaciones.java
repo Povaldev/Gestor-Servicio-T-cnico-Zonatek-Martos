@@ -1,5 +1,10 @@
 package Modelo;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.PrintWriter;
+
 public class GestionReparaciones {
 
     public Reparacion[] reparaciones;
@@ -10,8 +15,56 @@ public class GestionReparaciones {
         this.reparaciones = new Reparacion[cantidadReparacionesMax];
     }
 
-    // CRUD de Reparaciones -----------------------------------------------
+    public Reparacion[] cargarReparaciones() {
+        cantidadReparaciones = 0;
 
+        try (BufferedReader br = new BufferedReader(new FileReader(Config.REPARACIONES_CSV))) {
+            br.readLine();
+
+            String linea;
+            while ((linea = br.readLine()) != null) {
+                String[] r = linea.split(",");
+
+                Reparacion rep = new Reparacion(
+                        r[1],
+                        r[2],
+                        Integer.parseInt(r[4])
+                );
+
+                rep.setEstadoReparacion(EstadoReparacion.valueOf(r[5]));
+
+                if (cantidadReparaciones < reparaciones.length) {
+                    reparaciones[cantidadReparaciones++] = rep;
+                }
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return reparaciones;
+    }
+
+    public void guardarReparaciones() {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(Config.REPARACIONES_CSV))) {
+            pw.println("idReparacion,numSerieEquipo,diagnostico,fechaEntrada,costeManoObra,estadoReparacion");
+
+            for (int i = 0; i < cantidadReparaciones; i++) {
+                Reparacion r = reparaciones[i];
+                pw.println(
+                        r.getIdReparacion() + "," +
+                                r.getNumSerieEquipo() + "," +
+                                r.getDiagnostico() + "," +
+                                r.getFechaEntrada() + "," +
+                                r.getCosteManoObra() + "," +
+                                r.getEstadoReparacion()
+                );
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 
     public int getCantidadReparaciones() {
         return cantidadReparaciones;
@@ -49,8 +102,6 @@ public class GestionReparaciones {
         }
         return muestra;
     }
-
-
 
     public int devuelvePosPorID(String idReparacion) {
         for (int i = 0; i < cantidadReparaciones; i++) {

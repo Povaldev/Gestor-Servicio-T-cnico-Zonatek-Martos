@@ -3,6 +3,8 @@ package Modelo;
 import javax.swing.*;
 import java.io.BufferedReader;
 import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.PrintWriter;
 
 public class GestionClientes {
     public Cliente[] clientes;
@@ -17,27 +19,58 @@ public class GestionClientes {
         this.clientes = new Cliente[cantClientesMaximos];
     }
 
-    // Gestion CSV ----------------------------------------------------------
 
-    public void leerArchivoCSVCliente(String rutaArchivo){
-        try{
-            lector = new BufferedReader(new FileReader(rutaArchivo));
-            while ((linea = lector.readLine()) != null){
-                renglones = linea.split(",");
-                imprimirLinea();
-                System.out.println();
+    public Cliente[] cargarClientes() {
+        cantClientes = 0;
+
+        try (BufferedReader br = new BufferedReader(new FileReader("clientes.csv"))) {
+            br.readLine();
+
+            String linea;
+            while ((linea = br.readLine()) != null) {
+                String[] c = linea.split(",");
+
+                Cliente cli = new Cliente(
+                        c[0],
+                        c[1],
+                        c[2],
+                        c[3],
+                        c[4],
+                        Boolean.parseBoolean(c[5])
+                );
+
+                if (cantClientes < clientes.length) {
+                    clientes[cantClientes++] = cli;
+                }
             }
-            lector.close();
-            linea = null;
-            renglones = null;
-        } catch (Exception e){
-            JOptionPane.showMessageDialog(null, e);
+
+        } catch (Exception e) {
+            e.printStackTrace();
         }
+
+        return clientes;
     }
 
-    public void imprimirLinea(){
-        for (int i = 0; i < renglones.length; i++) {
-            System.out.println(renglones[i] + "  |  ");
+
+
+    public void guardarClientes() {
+        try (PrintWriter pw = new PrintWriter(new FileWriter("clientes.csv"))) {
+            pw.println("nombre,NIF,telefono,email,tipo,activo");
+
+            for (int i = 0; i < cantClientes; i++) {
+                Cliente c = clientes[i];
+                pw.println(
+                        c.getNombre() + "," +
+                                c.getNIF() + "," +
+                                c.getTelefono() + "," +
+                                c.getEmail() + "," +
+                                c.getTipo() + "," +
+                                c.isActivo()
+                );
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 

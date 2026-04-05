@@ -66,13 +66,13 @@ public class Equipo {
 
 
     public String toString() {
-        String muestraEquipo = "\n----- Equipo con Número de serie " + this.getNumSerie() + " -----\n";
-        if (isActivo()) muestraEquipo += "Estado: Activo";
-        else muestraEquipo += "Estado: Inactivo";
-        muestraEquipo += "Cliente al que pertenece: " + this.getNifCliente() + "\n";
-        muestraEquipo += "Tipo de equipo: " + this.getTipo() + "\n";
-        muestraEquipo += "Marca del equipo: " + this.getMarca() + "\n";
-        muestraEquipo += "Modelo del equipo: " + this.getModelo() + "\n";
+        String muestraEquipo = "\n----- Equipo con Número de serie: " + this.getNumSerie() + " -----\n";
+        if (isActivo()) muestraEquipo += "- Estado: Activo\n";
+        else muestraEquipo += "- Estado: Inactivo\n";
+        muestraEquipo += "- Cliente al que pertenece: " + this.getNifCliente() + "\n";
+        muestraEquipo += "- Tipo de equipo: " + this.getTipo() + "\n";
+        muestraEquipo += "- Marca del equipo: " + this.getMarca() + "\n";
+        muestraEquipo += "- Modelo del equipo: " + this.getModelo() + "\n";
         muestraEquipo += "---------------------------------------------\n";
         return muestraEquipo;
     }
